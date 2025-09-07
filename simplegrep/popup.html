@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>JSON / ZIP String Checker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 14px; min-width: 380px; }
+    h1 { font-size: 16px; margin: 0 0 10px; }
+    fieldset { border: 1px solid #ddd; border-radius: 10px; padding: 10px; margin: 10px 0; }
+    legend { padding: 0 6px; font-weight: 600; }
+    label { display:block; margin: 8px 0 4px; }
+    input[type="text"], textarea, input[type="number"] { width:100%; padding:8px; border:1px solid #ccc; border-radius:10px; }
+    textarea { min-height: 90px; }
+    .row { display:flex; align-items:center; gap:8px; margin-top:8px; flex-wrap: wrap; }
+    button { padding:8px 12px; border:1px solid #ccc; border-radius:10px; cursor:pointer; }
+    button[disabled] { opacity:.6; cursor:progress; }
+    .muted { color:#666; font-size:12px; }
+    .ok { color:#096; font-weight: 600; }
+    .ng { color:#c00; font-weight: 600; }
+    .list { max-height: 240px; overflow:auto; padding-left: 16px; }
+    code { background: color-mix(in oklab, canvas, canvastext 8%); padding:2px 4px; border-radius:4px; }
+    .error { color:#c00; white-space:pre-wrap; }
+    .url-item { display:flex; align-items:center; gap:6px; }
+    .entry { margin: 8px 0 0 0; }
+    details.entry > summary { cursor: pointer; }
+    .badge { font-size: 12px; border:1px solid #ccc; padding: 0 6px; border-radius: 999px; }
+    table { width:100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border-bottom: 1px solid #ddd; padding: 6px 4px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>🔎 JSON / ZIP String Checker</h1>
+
+  <label for="keywords">検索キーワード（複数可）</label>
+  <textarea id="keywords" placeholder="1行につき1キーワード、またはカンマ区切りで複数入力できます。例:
+token
+userId, テスト, \p{Script=Hiragana}+（正規表現ON時）"></textarea>
+
+  <div class="row">
+    <label class="muted"><input id="ci" type="checkbox" checked /> 大文字小文字を無視</label>
+    <label class="muted"><input id="regex" type="checkbox" /> 正規表現</label>
+    <label class="muted">前後行数 <input id="ctx" type="number" min="0" max="10" value="2" style="width:64px;" /></label>
+    <button id="run">チェック</button>
+    <button id="export" disabled>結果を書き出す</button>
+  </div>
+
+  <fieldset>
+    <legend>対象URL（固定リスト）</legend>
+    <div id="urls"></div>
+    <p class="muted">編集は <code>popup.js</code> の <code>URLS</code> を変更してください。</p>
+  </fieldset>
+
+  <p id="status" class="muted">キーワードを入力し、対象URLを選んで実行。</p>
+
+  <div id="result"></div>
+
+  <!-- zip展開ライブラリ（同梱）-->
+  <script src="unzipit.min.js"></script>
+  <script src="popup.js" defer></script>
+</body>
+</html>
